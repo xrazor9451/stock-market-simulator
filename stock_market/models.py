@@ -2,6 +2,7 @@
 
 from dataclasses import dataclass, field
 from enum import Enum
+import math
 
 
 class MarketRegime(Enum):
@@ -39,9 +40,9 @@ class Company:
             raise ValueError("Company name cannot be empty.")
         if not self.sector.strip():
             raise ValueError("Company sector cannot be empty.")
-        if self.price <= 0:
+        if not math.isfinite(self.price) or self.price <= 0:
             raise ValueError("Initial price must be greater than zero.")
-        if self.volatility < 0:
+        if not math.isfinite(self.volatility) or self.volatility < 0:
             raise ValueError("Volatility cannot be negative.")
         self.price = round(self.price, 2)
         if not self.history:

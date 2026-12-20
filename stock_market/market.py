@@ -2,6 +2,7 @@
 
 import random
 from collections.abc import Iterable
+import math
 
 from .models import Company, MarketEvent, MarketRegime, TurnResult
 
@@ -25,12 +26,13 @@ class StockMarket:
         event_probability: float = 0.15,
         rng: random.Random | None = None,
     ) -> None:
-        if not 0 <= event_probability <= 1:
+        if not math.isfinite(event_probability) or not 0 <= event_probability <= 1:
             raise ValueError("Event probability must be between zero and one.")
-        self.companies = {company.symbol: company for company in companies}
+        company_list = list(companies)
+        self.companies = {company.symbol: company for company in company_list}
         if not self.companies:
             raise ValueError("A market must contain at least one company.")
-        if len(self.companies) != len(list(self.companies.values())):
+        if len(self.companies) != len(company_list):
             raise ValueError("Company symbols must be unique.")
         self.regime = regime
         self.event_probability = event_probability

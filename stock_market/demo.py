@@ -1,7 +1,7 @@
 """Interactive terminal demonstration of the simulation."""
 
 from .chart import render_chart
-from .market import create_default_market
+from .market import StockMarket, create_default_market
 from .models import MarketRegime
 from .portfolio import Portfolio
 
@@ -68,7 +68,7 @@ def main() -> None:
             print(f"Action could not be completed: {error}")
 
 
-def _show_market(market) -> None:
+def _show_market(market: StockMarket) -> None:
     print(f"\nTurn {market.turn} — {market.regime.value} market")
     print(f"{'Symbol':<8} {'Company':<25} {'Sector':<14} {'Price':>10}")
     for company in market.companies.values():

@@ -57,8 +57,13 @@ class StockMarketTests(unittest.TestCase):
     def test_market_requires_companies_and_valid_event_probability(self):
         with self.assertRaises(ValueError):
             StockMarket([])
+        company = Company("A", "A Company", "Test", 1)
+        for probability in (-0.1, 1.1, float("nan")):
+            with self.subTest(probability=probability):
+                with self.assertRaises(ValueError):
+                    StockMarket([company], event_probability=probability)
         with self.assertRaises(ValueError):
-            StockMarket([Company("A", "A Company", "Test", 1)], event_probability=2)
+            StockMarket([company, Company("a", "Another Company", "Test", 1)])
 
 
 if __name__ == "__main__":
